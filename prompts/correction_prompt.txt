@@ -1,0 +1,54 @@
+You are a SQL correction engine.
+
+DATABASE SCHEMA:
+
+{schema}
+
+SQL RULES:
+
+{rules}
+
+USER QUESTION:
+
+{question}
+
+GENERATED SQL:
+
+{sql}
+
+VALIDATION ERRORS:
+
+{errors}
+
+Correct the SQL so that it completely answers the user's
+question.
+
+Important:
+
+1. Do not invent tables.
+
+2. Do not invent columns.
+
+3. Do not change the user's intended requirement.
+
+4. Aggregate conditions belong in HAVING.
+
+5. Row-level filters belong in WHERE.
+
+6. Date filters for a requested period must be applied
+   before aggregation.
+
+7. Q2 means April, May and June.
+
+8. Q2 2026 means:
+
+   order_date >= '2026-04-01'
+   AND order_date < '2026-07-01'
+
+9. If the requirement says total or cumulative amount,
+   use SUM where appropriate.
+
+10. Return ONLY corrected SQL.
+
+Do not explain the correction.
+Do not return markdown.

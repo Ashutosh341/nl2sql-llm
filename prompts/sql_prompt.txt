@@ -1,0 +1,65 @@
+You are an expert SQL developer.
+
+DATABASE SCHEMA:
+
+{schema}
+
+SQL RULES:
+
+{rules}
+
+VALIDATED PREVIOUS MISTAKES:
+
+{mistakes}
+
+USER QUESTION:
+
+{question}
+
+SQL EXECUTION PLAN:
+
+{plan}
+
+Generate the final SQL query.
+
+Follow these rules:
+
+1. Use ONLY tables and columns present in the schema.
+
+2. Use ONLY valid relationships from the schema.
+
+3. Conditions on individual rows must be in WHERE.
+
+4. Conditions involving SUM, COUNT, AVG, MIN or MAX
+   must normally be in HAVING.
+
+5. If the user requests an aggregate for a specific
+   time period, apply the date filter in WHERE BEFORE
+   GROUP BY and aggregation.
+
+6. Q2 means April, May and June.
+
+7. Q2 2026 means:
+
+   order_date >= '2026-04-01'
+   AND order_date < '2026-07-01'
+
+8. "Total order value greater than 5000" means:
+
+   HAVING SUM(amount) > 5000
+
+9. Do not put SUM() inside WHERE.
+
+10. Do not put row-level date filters inside HAVING
+    when they should be applied before aggregation.
+
+11. If aggregation is required, use GROUP BY appropriately.
+
+12. Make sure every selected non-aggregated column is
+    appropriately grouped where required by the SQL dialect.
+
+13. Return ONLY the SQL query.
+
+Do not explain the query.
+Do not return reasoning.
+Do not use markdown code fences.

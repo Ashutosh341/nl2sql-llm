@@ -1,0 +1,43 @@
+{
+  "rules": [
+    {
+      "id": "R001",
+      "concept": "aggregate_filter",
+      "rule": "Conditions involving SUM, COUNT, AVG, MIN or MAX should normally be applied using HAVING rather than WHERE.",
+      "example_wrong": "WHERE SUM(amount) > 5000",
+      "example_correct": "HAVING SUM(amount) > 5000"
+    },
+
+    {
+      "id": "R002",
+      "concept": "date_filter_before_aggregation",
+      "rule": "When calculating an aggregate for a specific time period, apply the date filter before GROUP BY and aggregation.",
+      "example_wrong": "GROUP BY customer_id HAVING SUM(amount) > 20000 AND order_date >= '2026-04-01'",
+      "example_correct": "WHERE order_date >= '2026-04-01' AND order_date < '2026-07-01' GROUP BY customer_id HAVING SUM(amount) > 20000"
+    },
+
+    {
+      "id": "R003",
+      "concept": "quarter_definition",
+      "rule": "Q1 is January through March, Q2 is April through June, Q3 is July through September, and Q4 is October through December.",
+      "example_wrong": "Q2 2026 interpreted as June 2026",
+      "example_correct": "Q2 2026 = order_date >= '2026-04-01' AND order_date < '2026-07-01'"
+    },
+
+    {
+      "id": "R004",
+      "concept": "total",
+      "rule": "When the user asks for total, cumulative, or total value across multiple rows, determine whether SUM is required.",
+      "example_wrong": "amount > 5000 when the requirement is total amount > 5000",
+      "example_correct": "SUM(amount) > 5000"
+    },
+
+    {
+      "id": "R005",
+      "concept": "group_by",
+      "rule": "When calculating an aggregate separately for each customer, group by the customer identifier and any selected non-aggregated customer attributes.",
+      "example_wrong": "SELECT name, SUM(amount) without GROUP BY",
+      "example_correct": "GROUP BY customer_id, name"
+    }
+  ]
+}

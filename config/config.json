@@ -1,0 +1,10 @@
+{
+  "model": "llama3.2",
+  "schema_file": "schema/schema.json",
+  "rules_file": "knowledge/sql_rules.json",
+  "mistakes_file": "knowledge/sql_mistakes.json",
+  "analysis_prompt": "prompts/analysis_prompt.txt",
+  "sql_prompt": "prompts/sql_prompt.txt",
+  "correction_prompt": "prompts/correction_prompt.txt",
+  "max_correction_attempts": 2
+}

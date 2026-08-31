@@ -1,0 +1,65 @@
+{
+  "tables": {
+    "customers": {
+      "description": "Contains customer information",
+      "columns": {
+        "customer_id": {
+          "type": "INTEGER",
+          "description": "Unique identifier for the customer"
+        },
+        "name": {
+          "type": "VARCHAR",
+          "description": "Customer name"
+        },
+        "age": {
+          "type": "INTEGER",
+          "description": "Customer age"
+        },
+        "city": {
+          "type": "VARCHAR",
+          "description": "Customer city"
+        },
+        "income": {
+          "type": "DECIMAL",
+          "description": "Annual customer income"
+        },
+        "status": {
+          "type": "VARCHAR",
+          "description": "Customer status such as Active or Inactive"
+        }
+      }
+    },
+
+    "orders": {
+      "description": "Contains customer order information",
+      "columns": {
+        "order_id": {
+          "type": "INTEGER",
+          "description": "Unique identifier for an order"
+        },
+        "customer_id": {
+          "type": "INTEGER",
+          "description": "Customer who placed the order"
+        },
+        "order_date": {
+          "type": "DATE",
+          "description": "Date when the order was placed"
+        },
+        "amount": {
+          "type": "DECIMAL",
+          "description": "Order value"
+        }
+      }
+    }
+  },
+
+  "relationships": [
+    {
+      "from_table": "orders",
+      "from_column": "customer_id",
+      "to_table": "customers",
+      "to_column": "customer_id",
+      "relationship": "many-to-one"
+    }
+  ]
+}
